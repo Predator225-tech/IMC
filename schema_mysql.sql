@@ -62,6 +62,6 @@ libelle varchar(50)
 );
 Create Table credit(
 id INT PRIMARY KEY AUTO_INCREMENT,
-base_credit DECIMAL(10,2) NOT NULL,
+base_credit DECIMAL(10,2) NOT NULL
 );
 
