@@ -1,0 +1,67 @@
+Drop database if exists IMC;
+Create database IMC;
+Use IMC;
+CREATE TABLE users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(120) NOT NULL,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    mdp VARCHAR(255) NOT NULL,
+    genre VARCHAR(20) NOT NULL,
+    solde DECIMAL(12,2) NOT NULL DEFAULT 0,
+    est_gold BOOLEAN NOT NULL DEFAULT FALSE,
+    role ENUM('admin', 'user') NOT NULL DEFAULT 'user'
+) ENGINE=InnoDB;
+
+
+CREATE TABLE user_details (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL UNIQUE,
+    taille DECIMAL(5,2) NOT NULL,
+    poids DECIMAL(5,2) NOT NULL,
+    imc_initial DECIMAL(5,2) NOT NULL,
+    date_enregistrement TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_user_details_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  ) ENGINE=InnoDB;
+
+CREATE TABLE regimes (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(120) NOT NULL UNIQUE,
+    prix_journalier DECIMAL(10,2) NOT NULL,
+    p_viande DECIMAL(5,2) NOT NULL,
+    p_poisson DECIMAL(5,2) NOT NULL,
+    p_volaille DECIMAL(5,2) NOT NULL,
+    poids_impact_par_semaine DECIMAL(5,2) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE activites (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(120) NOT NULL UNIQUE,
+    calories_burn_index INT NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE codes_wallet (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(60) NOT NULL UNIQUE,
+    montant DECIMAL(10,2) NOT NULL,
+    est_valide BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB;
+
+CREATE TABLE achats (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    type ENUM('regime', 'gold') NOT NULL,
+    montant_paye DECIMAL(10,2) NOT NULL,
+    date_achat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_achats_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+Create Table options(
+id_option INT PRIMARY KEY AUTO_INCREMENT,
+libelle varchar(50)
+
+);
+Create Table credit(
+id INT PRIMARY KEY AUTO_INCREMENT,
+base_credit DECIMAL(10,2) NOT NULL,
+);
+
